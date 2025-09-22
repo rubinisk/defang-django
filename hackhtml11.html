@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<title>Dynamic Coders</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+	<style>
+		:root{
+			--ink:#1f2937;
+			--soft:#6b7280;
+			--paper:#fff9f2;
+			--card:#ffffff;
+			--line:#e9dccf;
+			--leaf:#10b981;
+			--sky:#60a5fa;
+			--sun:#f59e0b;
+			--rose:#ef476f;
+			--ring:rgba(96,165,250,.25);
+			--shadow:0 16px 40px rgba(31,41,55,.10);
+		}
+		*{box-sizing:border-box}
+		html,body{margin:0}
+		body{
+			font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+			color:var(--ink);
+			background:
+				url('https://grainy-gradients.vercel.app/noise.svg') center/480px repeat,
+				radial-gradient(70rem 50rem at -10% 0%, rgba(96,165,250,.18), transparent 40%),
+				radial-gradient(70rem 50rem at 110% 10%, rgba(16,185,129,.18), transparent 40%),
+				linear-gradient(0deg, #fff, var(--paper));
+		}
+		.header{
+			padding:26px 18px;border-bottom:1px solid var(--line);
+			background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.7));
+		}
+		.wrap{max-width:1100px;margin:0 auto}
+		.top{
+			display:flex;align-items:center;gap:14px
+		}
+		.badge{
+			width:48px;height:48px;border-radius:14px;
+			background:
+				radial-gradient(70% 70% at 30% 30%, #fff, #f7f4ef),
+				conic-gradient(from 180deg, #a7f3d0, #bfdbfe, #fde68a, #fbcfe8, #a7f3d0);
+			box-shadow:0 6px 20px rgba(0,0,0,.06) inset, 0 2px 10px rgba(0,0,0,.06);
+		}
+		h1{font-family:Merriweather,serif;font-size:28px;margin:0}
+		.tag{color:var(--soft);font-size:14px}
+
+		.tabs{
+			margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap
+		}
+		.tabs a{
+			text-decoration:none;color:var(--ink);background:var(--card);
+			border:1px solid var(--line);padding:10px 14px;border-radius:999px;
+			box-shadow:var(--shadow);font-weight:700;
+			transition:transform .08s ease,border-color .2s;
+		}
+		.tabs a:hover{transform:translateY(-2px);border-color:#dccdbb}
+
+		.main{max-width:1100px;margin:22px auto;padding:0 18px}
+		.panel{
+			position:relative;background:var(--card);border:1px solid var(--line);
+			border-radius:20px;padding:18px;box-shadow:var(--shadow)
+		}
+		.panel + .panel{margin-top:18px}
+		.panel h2{font-family:Merriweather,serif;margin:0 0 10px 0;font-size:24px}
+		.lead{color:var(--soft);line-height:1.7}
+
+		.grid{display:grid;gap:14px}
+		@media(min-width:860px){.grid{grid-template-columns:1.2fr .8fr}}
+
+		.banner{
+			height:160px;border-radius:16px;background-size:cover;background-position:center;
+			border:1px solid var(--line);box-shadow:var(--shadow)
+		}
+		.b-home{background-image:url('https://images.unsplash.com/photo-1516542076529-1ea3854896e1?q=80&w=1600&auto=format&fit=crop')}
+		.b-notes{background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop')}
+		.b-practice{background-image:url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1600&auto=format&fit=crop')}
+		.b-review{background-image:url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1600&auto=format&fit=crop')}
+		.b-help{background-image:url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1600&auto=format&fit=crop')}
+
+		.card{
+			background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;
+			box-shadow:var(--shadow)
+		}
+		.card h3{margin:6px 0 6px 0;font-size:18px}
+		.hint{font-size:13px;color:var(--soft)}
+
+		.checklist li + li{margin-top:6px}
+		.checklist li::marker{color:var(--leaf)}
+
+		.row{display:grid;gap:10px}
+		@media(min-width:680px){.row{grid-template-columns:1fr 1fr}}
+
+		/* Choices (no scripts) */
+		.ask{display:grid;gap:8px}
+		.pick{
+			border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;position:relative
+		}
+		.pick input{position:absolute;opacity:0;inset:0}
+		.pick label{display:block;cursor:pointer}
+		.note{display:none;margin-top:6px;font-size:14px}
+		.note.good{color:var(--leaf)}
+		.note.bad{color:var(--rose)}
+		.pick input:checked ~ .note{display:block}
+		.pick:has(input:checked){box-shadow:0 0 0 4px var(--ring)}
+
+		footer{padding:24px 18px;border-top:1px solid var(--line);color:var(--soft);
+			background:linear-gradient(180deg, rgba(255,255,255,.8), rgba(255,255,255,.95))}
+		.foot{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+	</style>
+</head>
+<body>
+	<header class="header">
+		<div class="wrap">
+			<div class="top">
+				<div class="badge" aria-hidden="true"></div>
+				<div>
+					<h1>Study Space</h1>
+					<div class="tag">Notes, practice, review, and help — clean and calm</div>
+				</div>
+			</div>
+			<nav class="tabs">
+				<a href="#start">Start</a>
+				<a href="#notes">Notes</a>
+				<a href="#practice">Practice</a>
+				<a href="#review">Review</a>
+				<a href="#help">Help</a>
+			</nav>
+		</div>
+	</header>
+
+	<!-- Chatbot (append-only) -->
+	<style>
+		.chat-toggle{
+			position:fixed;right:18px;bottom:18px;z-index:9999;
+			background:#1f2937;color:#fff;border:none;border-radius:999px;
+			padding:12px 14px;box-shadow:0 12px 30px rgba(0,0,0,.25);cursor:pointer;font-weight:700
+		}
+		.chat-panel{
+			position:fixed;right:18px;bottom:78px;z-index:9999;width:320px;max-width:90vw;
+			background:#ffffff;border:1px solid #e9dccf;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.25);
+			display:none;overflow:hidden
+		}
+		.chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
+			padding:10px 12px;border-bottom:1px solid #e9dccf;background:linear-gradient(180deg,#fff,#fff9f2)}
+		.chat-title{font-weight:800}
+		.chat-close{background:transparent;border:none;font-size:18px;cursor:pointer;color:#6b7280}
+		.chat-body{height:280px;overflow:auto;padding:10px;background:#fff}
+		.msg{margin:8px 0;max-width:88%;padding:8px 10px;border-radius:10px;border:1px solid #e9dccf}
+		.me{margin-left:auto;background:#f3f6ff;border-color:#dbe7ff}
+		.bot{background:#fffdf9}
+		.chat-input{display:flex;gap:8px;padding:10px;border-top:1px solid #e9dccf;background:#fff}
+		.chat-input input{flex:1;border:1px solid #e9dccf;border-radius:10px;padding:10px}
+		.chat-input button{border:none;background:#10b981;color:#fff;border-radius:10px;padding:10px 12px;font-weight:700;cursor:pointer}
+		.quick-row{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-top:1px dashed #e9dccf;background:#fff}
+		.quick{border:1px solid #e9dccf;background:#ffffff;border-radius:999px;padding:6px 10px;font-size:12px;cursor:pointer}
+	</style>
+
+	<button class="chat-toggle" id="dcChatToggle">Chat</button>
+	<div class="chat-panel" id="dcChatPanel" aria-live="polite">
+		<div class="chat-head">
+			<div class="chat-title">Study Helper</div>
+			<button class="chat-close" id="dcChatClose" title="Close">×</button>
+		</div>
+		<div class="chat-body" id="dcChatBody">
+			<div class="msg bot">Hi. Ask me for short notes, a small question, or a review tip.</div>
+		</div>
+		<div class="quick-row" id="dcQuick">
+			<button class="quick" data-q="Give me one tip to focus.">Focus tip</button>
+			<button class="quick" data-q="Give one small practice question.">Practice</button>
+			<button class="quick" data-q="Help me make a tiny plan today.">Tiny plan</button>
+			<button class="quick" data-q="How do I remember better?">Remember</button>
+		</div>
+		<div class="chat-input">
+			<input id="dcChatInput" placeholder="Type here..."/>
+			<button id="dcChatSend">Send</button>
+		</div>
+	</div>
+
+	<script>
+	(function(){
+		const toggle = document.getElementById("dcChatToggle");
+		const panel = document.getElementById("dcChatPanel");
+		const closeBtn = document.getElementById("dcChatClose");
+		const body = document.getElementById("dcChatBody");
+		const input = document.getElementById("dcChatInput");
+		const send = document.getElementById("dcChatSend");
+		const quick = document.getElementById("dcQuick");
+
+		function show(){ panel.style.display = "block"; }
+		function hide(){ panel.style.display = "none"; }
+		function addMsg(text, who){
+			const div = document.createElement("div");
+			div.className = "msg " + (who === "me" ? "me" : "bot");
+			div.textContent = text;
+			body.appendChild(div);
+			body.scrollTop = body.scrollHeight;
+		}
+		function reply(text){
+			const t = text.toLowerCase();
+
+			// simple study-first replies
+			if(t.includes("focus")){
+				return "Sit in a quiet corner. Set one tiny goal. Keep phone away for 25 minutes.";
+			}
+			if(t.includes("remember") || t.includes("memory")){
+				return "Read once. Close your eyes. Say it in your own words. Teach a friend in one minute.";
+			}
+			if(t.includes("plan") || t.includes("today")){
+				return "Tiny plan: read 1 page, note 1 line, answer 1 small question, take a 5‑minute break.";
+			}
+			if(t.includes("practice") || t.includes("question")){
+				return "Try this: What is your key line from today’s notes? Say it out loud in 10 seconds.";
+			}
+			if(t.includes("review")){
+				return "Look back: key line, one idea in your words, one short question, one short answer.";
+			}
+			if(t.includes("start")){
+				return "Start small: open the book, read 5 lines, write one clear line. Done.";
+			}
+
+			// fallback
+			return "I can share a focus tip, a tiny plan, a review guide, or a small practice prompt.";
+		}
+		function sendNow(){
+			const text = (input.value || "").trim();
+			if(!text) return;
+			addMsg(text, "me");
+			input.value = "";
+			setTimeout(()=> addMsg(reply(text), "bot"), 200);
+		}
+
+		toggle.addEventListener("click", ()=> panel.style.display === "block" ? hide() : show());
+		closeBtn.addEventListener("click", hide);
+		send.addEventListener("click", sendNow);
+		input.addEventListener("keydown", e => { if(e.key === "Enter") sendNow(); });
+		quick.addEventListener("click", e=>{
+			const btn = e.target.closest("button[data-q]");
+			if(!btn) return;
+			input.value = btn.getAttribute("data-q");
+			sendNow();
+		});
+	})();
+	</script>
+
+	<main class="main">
+		<section id="start" class="panel">
+			<h2>Start</h2>
+			<div class="banner b-home" aria-hidden="true"></div>
+			<p class="lead" style="margin-top:12px">
+				This place is for calm study. Read short notes. Try small questions.
+				Check your answers right away. Come back to weak parts and grow, step by step.
+			</p>
+			<div class="card" style="margin-top:12px">
+				<div class="hint">Tip: Add a timer. Study 25 minutes, rest 5 minutes. Repeat.</div>
+			</div>
+		</section>
+
+		<section id="notes" class="panel">
+			<h2>Notes</h2>
+			<div class="banner b-notes" aria-hidden="true"></div>
+			<div class="grid" style="margin-top:14px">
+				<div class="card">
+					<h3>Clear Ideas</h3>
+					<ul class="checklist">
+						<li>Read slowly and notice the main point.</li>
+						<li>Underline the key point.</li>
+						<li>Write one short summary in your own words.</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h3>Memory Boost</h3>
+					<ul class="checklist">
+						<li>Say it out loud once.</li>
+						<li>Close your eyes and recall.</li>
+						<li>Teach the topic to your friend.</li>
+					</ul>
+				</div>
+			</div>
+			<div class="row" style="margin-top:10px">
+				<div class="card">
+					<h3>Steps</h3>
+					<ol class="checklist">
+						<li>Look</li>
+						<li>Think</li>
+						<li>Write</li>
+						<li>Check</li>
+					</ol>
+				</div>
+				<div class="card">
+					<h3>Focus</h3>
+					<ul class="checklist">
+						<li>Study in a quiet place</li>
+						<li>Keep small goals</li>
+						<li>Take short breaks</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section id="practice" class="panel">
+			<h2>Practice</h2>
+			<div class="banner b-practice" aria-hidden="true"></div>
+			<div class="grid" style="margin-top:14px">
+				<div class="card">
+					<h3>Find the Main Point</h3>
+					<div class="ask">
+						<div class="pick">
+							<input type="radio" name="p1" id="p1a1">
+							<label for="p1a1">Do not read fast and skip hard lines</label>
+							<div class="note bad">Slow down when you read. Hard lines matter.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="p1" id="p1a2">
+							<label for="p1a2">Read slow and spot the key line</label>
+							<div class="note good">Yes. One key line guides the rest.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="p1" id="p1a3">
+							<label for="p1a3">Do not skip to the end first</label>
+							<div class="note bad">Try to build study from the first.</div>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<h3>Remember Better</h3>
+					<div class="ask">
+						<div class="pick">
+							<input type="radio" name="p2" id="p2a1">
+							<label for="p2a1">Do not read again and again</label>
+							<div class="note bad">Try to recall it from your memory in between.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="p2" id="p2a2">
+							<label for="p2a2">Read once, then explain in your own words</label>
+							<div class="note good">Explaining to your friends makes it clear.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="p2" id="p2a3">
+							<label for="p2a3">Only highlight important lines</label>
+							<div class="note bad">Highlighting helps, but try to recall too.</div>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<h3>Stay on Track</h3>
+					<div class="ask">
+						<div class="pick">
+							<input type="radio" name="p3" id="p3a1">
+							<label for="p3a1">Do not study for a long time with no break</label>
+							<div class="note bad">Take short breaks, it keeps the mind fresh.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="p3" id="p3a2">
+							<label for="p3a2">Short study, short break, repeat</label>
+							<div class="note good">Yes. Steady steps win the day.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="p3" id="p3a3">
+							<label for="p3a3">Do not study and use phone together</label>
+							<div class="note bad">Keep the phone away for a while.</div>
+						</div>
+					</div>
+				</div>
+				<div class="card">
+					<h3>Small Goal</h3>
+					<p class="hint" style="margin-top:4px">Pick one page. Read and note the key words and take short notes.</p>
+					<div class="ask">
+						<div class="pick">
+							<input type="radio" name="p4" id="p4a1">
+							<label for="p4a1">Do not set big goal: like completing whole book in a day</label>
+							<div class="note bad">Make it smaller , like 10 pages a day.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="p4" id="p4a2">
+							<label for="p4a2">Always set small goals.</label>
+							<div class="note good">Small steps build speed.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="p4" id="p4a3">
+							<label for="p4a3">Do not start to study without setting a goal.</label>
+							<div class="note bad">Set a tiny goal. It helps you start.</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="review" class="panel">
+			<h2>Review</h2>
+			<div class="banner b-review" aria-hidden="true"></div>
+			<div class="grid" style="margin-top:14px">
+				<div class="card">
+					<h3>Quick Look Back</h3>
+					<ul class="checklist">
+						<li>Key line from notes</li>
+						<li>One idea in your words</li>
+						<li>One short question</li>
+						<li>One short answer</li>
+					</ul>
+				</div>
+				<div class="card">
+					<h3>Try Again</h3>
+					<div class="ask">
+						<div class="pick">
+							<input type="radio" name="r1" id="r1a1">
+							<label for="r1a1">Do not skip hard parts</label>
+							<div class="note bad">Face them with small steps.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="r1" id="r1a2">
+							<label for="r1a2">Repeat the weak part slowly</label>
+							<div class="note good">Slow and steady process helps us to understand the harder topics.</div>
+						</div>
+					</div>
+					<div class="ask" style="margin-top:10px">
+						<div class="pick">
+							<input type="radio" name="r2" id="r2a1">
+							<label for="r2a1">Do not review once and then forget.</label>
+							<div class="note bad">Space it out across days.</div>
+						</div>
+						<div class="pick">
+							<input type="radio" name="r2" id="r2a2">
+							<label for="r2a2">Review today, then later this week.</label>
+							<div class="note good">Do the same everyday .</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section id="help" class="panel">
+			<h2>Help</h2>
+			<div class="banner b-help" aria-hidden="true"></div>
+			<div class="grid" style="margin-top:14px">
+				<div class="card">
+					<h3>Short Answers</h3>
+					<details>
+						<summary>How do I start?</summary>
+						<p>Pick one page. Read, note one line, and move on.</p>
+					</details>
+					<details>
+						<summary>How do I remember?</summary>
+						<p>Close the book and say it in your own words.</p>
+					</details>
+					<details>
+						<summary>What if I feel stuck?</summary>
+						<p>Take a short walk. Come back with one tiny goal.</p>
+					</details>
+				</div>
+				<div class="card">
+					<h3>Daily Plan</h3>
+					<ul class="checklist">
+						<li>Read 25 minutes</li>
+						<li>Rest 5 minutes</li>
+						<li>Repeat as many times as you can</li>
+						<li>Review key lines</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer>
+		<div class="foot">
+			<div>&copy; Dynamic Coders</div>
+			<div class="hint">Have a calm mind. Take small steps and you will have steady growth.</div>
+		</div>
+	</footer>
+</body>
+</html>
